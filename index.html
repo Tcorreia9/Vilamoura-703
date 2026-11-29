@@ -510,7 +510,7 @@ const WEEKTABLE = [
  {n:5, swim:['mon','wed','fri'], longRun:55, longBike:85, swimFocus:true, focus:'Semana de foco em natação (Lance Watson) — 3 sessões, corrida/bike reduzidos.'},
  {n:6, swim:['mon','wed','fri'], longRun:90, longBike:130, focus:'Pico de volume da base antes da descarga. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso. Quinta: sweet spot 3x20\' na bike; domingo: longo com 3x15\' de tempo.'},
  {n:7, swim:['mon','wed'], longRun:60, longBike:80, deload:true, focus:'Descarga — fecha o bloco Base/Técnica. Terça: reteste de FTP (fim de bloco), com a corrida passada para quinta.'},
- {n:8, swim:['mon','wed','fri'], longRun:85, longBike:115, race:'meia', focus:'Domingo 6 dez: meia maratona da Maratona do Algarve (Vilamoura); o longo de bike passa para sábado, em Z2 sem séries. Abre Build 1 — entram intervalos de VO2max/limiar controlado. Bike: quinta VO2max 5x4\' e domingo com 2x15\' de sweet spot, já com o FTP-alvo do bloco (165 W, a confirmar no reteste da semana 7). "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
+ {n:8, swim:['wed','thu','fri'], longRun:85, longBike:115, race:'meia', focus:'Semana de férias. Domingo 6 dez: meia maratona da Maratona do Algarve (Vilamoura); o longo de bike passa para sábado, em Z2 sem séries. Abre Build 1 — entram intervalos de VO2max/limiar controlado. Natação quarta, quinta e sexta; bike: segunda VO2max 5x4\' (FTP 162 W, reteste de 24/11), quarta 60\' fácil e sábado 90\' Z2. A disponibilidade extra das férias vai para Z2, nunca para intensidade: a meia é no domingo.'},
  {n:9, swim:['mon','wed'], longRun:95, longBike:130, focus:'Progressão de intensidade controlada. Terça e quinta trocadas por causa da meia maratona de domingo 6 dez: bike de limiar + Força B à terça, 8x800 m + Força A à quinta.'},
  {n:10, swim:['mon','wed','fri'], longRun:100, longBike:145, focus:'Semana mais exigente do bloco antes do período natalício. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
  {n:11, swim:['mon','wed'], longRun:65, longBike:90, deload:true, focus:'Semana de Natal — volume reduzido por opção de vida, não por plano.'},
@@ -731,8 +731,8 @@ function bikeQualityWorkout(phase, wk){
 }
 
 // Pedalada de segunda (3.ª sessão de bike): volume aeróbio fácil, em dupla com a natação. Só semanas 3–19, sem descarga/teste.
-function spinWorkout(phase, wk){
-  const d = (wk===5||wk===16) ? 40 : (phase.id==='base' ? 45 : phase.id==='build1' ? 50 : 55);
+function spinWorkout(phase, wk, dOver){
+  const d = dOver ? dOver : (wk===5||wk===16) ? 40 : (phase.id==='base' ? 45 : phase.id==='build1' ? 50 : 55);
   const F = ftpWk(wk), z = W(0.56,0.70,wk);
   return {title:'Pedalada de rolo — fácil + cadência', duration:d, intensity:'Z1–Z2 (<'+Math.round(F*0.70)+'W)', disc:'bike',
     sets:[['Aquec.','5\' Z1'],['Principal',(d-10)+'\' Z2 baixo ('+z+') com 6x1\' a 100–110 rpm (sem subir a potência), 2\' fácil entre'],['Retorno','5\' Z1']],
@@ -910,6 +910,24 @@ function buildDayRaw(weekNum, dowKey){
     if(dowKey==='tue'){ const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; return combine([b], 'tue'); }
     if(dowKey==='thu'){ const r = runQualityWorkout(phase, weekNum); r.disc='run'; return combine([r], 'thu'); }
     if(dowKey==='sat'){ const rd = restDayObj(); rd.disc='rest'; return combine([rd], 'sat'); }
+  }
+  if(weekNum===8 && (dowKey==='mon'||dowKey==='wed'||dowKey==='thu')){
+    // Semana 8 (férias, pedido do Tiago a 29/11): natação quarta, quinta e sexta; VO2max da bike passa para segunda e a pedalada fácil para quarta (60').
+    if(dowKey==='mon'){
+      const b = bikeQualityWorkout(phase, weekNum); b.disc='bike';
+      b.note = 'Passada de quinta para segunda: esta semana a natação é quarta, quinta e sexta. Segunda é o dia mais fresco (vens da semana de descarga), por isso é o melhor dia para a sessão mais dura da bike, e a última intensidade de bike antes da meia. Regra de saúde: se de manhã o HRV estiver abaixo de 54 ou a FC de repouso acima de 55, troca com a pedalada fácil de quarta (os dois ficheiros do MyWhoosh são trocáveis). ' + b.note;
+      return combine([b], 'mon');
+    }
+    if(dowKey==='wed'){
+      const s = swimWorkout(phase, weekNum); s.disc='swim';
+      const sp = spinWorkout(phase, weekNum, 60);
+      sp.note = 'Esta semana passa de segunda para quarta e sobe para 60\' (férias). Faz antes ou depois da aula '+COACH.da+', com 2h+ entre as duas se der. Se segunda trocaste com a VO2max, hoje é a VO2max. ' + sp.note;
+      return combine([s, sp], 'wed');
+    }
+    const s = telmaSwim(weekNum, 'mon');
+    const st = strengthWorkout(phase, weekNum, 'B');
+    st.note += ' Esta semana a Força B fica à quinta com a natação, 3 dias antes da meia: sem falhanço, e se as pernas estiverem pesadas corta o KB swing.';
+    return combine([s, st], 'thu');
   }
 
   if(TEST_WEEKS.includes(weekNum) && dowKey==='tue'){

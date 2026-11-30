@@ -1,5 +1,5 @@
-/* Service worker: rede primeiro (revalida sempre), cache para offline. Build d6c82201f8 */
-const CACHE = 'plano703-d6c82201f8';
+/* Service worker: rede primeiro (revalida sempre), cache para offline. Build 455e86c82d */
+const CACHE = 'plano703-455e86c82d';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'keys.json', 'payload.bin', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

@@ -911,6 +911,14 @@ function buildDayRaw(weekNum, dowKey){
     if(dowKey==='thu'){ const r = runQualityWorkout(phase, weekNum); r.disc='run'; return combine([r], 'thu'); }
     if(dowKey==='sat'){ const rd = restDayObj(); rd.disc='rest'; return combine([rd], 'sat'); }
   }
+  if(weekNum===8 && dowKey==='fri'){
+    // Semana 8: teste das Cloudboom Strike 2 antes da estreia na meia de domingo (pedido do Tiago a 30/11).
+    const s = telmaSwim(weekNum, 'fri');
+    const r = {title:'Teste das Cloudboom — rodagem curta', duration:25, intensity:'Z1–Z2 + 4 acelerações', disc:'run',
+      sets:[['Sessão','20\' fácil (5:20–5:45/km) + 4x20" a ritmo de meia (~4:30/km), 1\' a trotar entre'],['O que testar','Calcanhar (não pode levantar), atacadores, pontos de fricção, arco do pé e a passada a ritmo de prova'],['Meias','As que vais usar no domingo']],
+      note:'Nunca estrear material no dia da prova: esta rodagem é o teste. Se houver fricção, dor no arco ou o calcanhar a sair, domingo corres com as Vaporfly 4. Pode ser no mesmo dia da natação, antes ou depois.', tag:'Teste de material'};
+    return combine([s, r], 'fri');
+  }
   if(weekNum===8 && (dowKey==='mon'||dowKey==='wed'||dowKey==='thu')){
     // Semana 8 (férias, pedido do Tiago a 29/11): natação quarta, quinta e sexta; VO2max da bike passa para segunda e a pedalada fácil para quarta (60').
     if(dowKey==='mon'){
@@ -1061,7 +1069,7 @@ function buildDayRaw(weekNum, dowKey){
         ['Tempo esperado','≈ 1:35–1:38 (a mais recente foi 1:33:14 em Castro Marim, set 2026; a melhor marca é 1:28:07 em Loulé, abr 2025). O bloco Base teve metade do volume de corrida previsto, por isso não é dia de recorde'],
         ['Meteorologia','Se o ponto de orvalho passar de ~16 °C, ritmos 5–10"/km mais lentos e guia-te pela sensação, não pela FC'],
         ['Nutrição','Pequeno-almoço com hidratos 2h30–3h antes; 1 gel ao km 10–12; água nos abastecimentos'],
-        ['Sapatilhas','Vaporfly 4 (provas até 21 km)']
+        ['Sapatilhas','On Cloudboom Strike 2 — estreia em prova, só se o teste de sexta correr bem (sem fricção nem dor no arco); senão, Vaporfly 4. Atacadores com nó de bloqueio e as mesmas meias do teste']
       ], note:'Meia maratona da Maratona do Algarve, partida e chegada na Marina de Vilamoura (domingo 6 dez). Serve de teste de forma para Roma (14 mar) e recalibra os ritmos de corrida do plano. Na semana seguinte, nada de intensidade de corrida até quarta.', tag:'Prova de preparação', disc:'run'}], 'sun');
     }
     if(row.brickRun){
@@ -1088,7 +1096,7 @@ const SHOES = {
   alpha:{name:'Alphafly 3', why:'séries de pista, junto com Evo SL — a esgotar (evita em longos, dor no arco)'},
   zoom:{name:'Zoomfly 6', why:'tempo/séries contínuas, ritmo de maratona/70.3, longos com ritmo, Roma, bricks'},
   vaporfly:{name:'Vaporfly 4', why:'só provas ≤21km a partir de agora'},
-  race:{name:'Par de prova (a comprar)', why:'On Cloudboom Strike 2 — reservado para 70.3 e maratonas, quando comprado com boa promoção'}
+  race:{name:'On Cloudboom Strike 2', why:'par de prova — 70.3, maratonas e a meia do Algarve'}
 };
 // Séries de pista rodam entre Evo SL, Streakfly e Alphafly para lhes dar uso até saírem de rotação.
 function trackShoeKey(wk){ const r = wk % 3; return r===1 ? 'evosl' : (r===2 ? 'streak' : 'alpha'); }
@@ -1100,6 +1108,8 @@ function shoeFor(it, k, wk){
   if(t.indexOf('DIA DA PROVA')>=0) return {key:'race', why:'só o par de prova, já testado em pelo menos um longo ou brick'};
   if(k==='sun' && t.indexOf('Maratona de Roma')>=0) return {key:'zoom', why:'corrida relaxada — poupa o par de prova (42km, mas não corrida a sério)'};
   if(k==='sun' && t.indexOf('Super Sprint')>=0) return {key:'vaporfly', why:'prova ≤21km — entra na regra do Vaporfly 4'};
+  if(t.indexOf('Teste das Cloudboom')===0) return {key:'race', why:'teste antes da estreia em prova'};
+  if(k==='sun' && t.indexOf('Meia Maratona')>=0) return {key:'race', why:'estreia em prova — só se o teste de sexta correr bem; senão, Vaporfly 4'};
   if(k==='sat' && t==='Véspera — pernas leves') return {key:'vomero'};
   if(k==='sat' && t==='Longo de sábado'){
     if(ph==='build2'||ph==='peak703') return {key:'zoom', why:'longo com segmentos a ritmo de maratona/70.3; se o fizeres todo em Z2, usa o Novablast 5'};

@@ -806,20 +806,20 @@ function brickRunWorkout(durMin){
     note:'Ratio bike:corrida ≈ 2:1 a 3:1 (Lance Watson) — ensina as pernas a correr fresco depois de esforço prolongado de bike. É a sessão mais específica do plano para o dia da prova.', tag:'Brick · Watson'};
 }
 
-// Barra olímpica de 20 kg + bumpers (pares de 5, 7,5, 10, 15, 20 e 25 kg = 165 kg). O rack (com spotter arms) chega por volta da semana 10.
+// Barra olímpica de 20 kg + bumpers (pares de 5, 7,5, 10, 15, 20 e 25 kg = 165 kg) + discos fracionais (pares de 1, 1,5 e 2,5 kg). O rack (com spotter arms) chega seg 7 dez (semana 9); RACK_WK passa a 9 quando o Tiago confirmar a montagem.
 const RACK_WK = 10;
-const BAR_NOTE_A = ' Barra: no peso morto, na 1.ª sessão sobe até um peso que faças 5 repetições com 3 de reserva (costas neutras, barra colada às pernas) e regista-o; depois sobe 10 kg (o par de 5 kg) por semana enquanto a técnica estiver limpa, e se a lombar arredondar volta ao peso anterior. No agachamento com barra, quando o rack chegar, começa com 40 kg (barra + par de 10) e segue a mesma regra. Nunca à falha: a força serve a corrida e a bike, não o contrário.';
+const BAR_NOTE_A = ' Barra: no peso morto, na 1.ª sessão sobe até um peso que faças 5 repetições com 3 de reserva (costas neutras, barra colada às pernas) e regista-o; depois sobe 5 kg por semana (par de 2,5 kg), ou 10 kg se sobrarem 3 de reserva em todas as séries, enquanto a técnica estiver limpa, e se a lombar arredondar volta ao peso anterior. No agachamento com barra, quando o rack chegar, começa com 40 kg (barra + par de 10) e segue a mesma regra. Nunca à falha: a força serve a corrida e a bike, não o contrário.';
 // Pesos recomendados por semana (kg, total na barra), a partir da semana 8. Ponto de partida conservador para 2–3 repetições
-// de reserva; ajusta-se pelo feedback do Tiago. O salto mínimo é 10 kg (par de discos de 5 kg). Semanas sem valor herdam a anterior.
+// de reserva; ajusta-se pelo feedback do Tiago. Com os discos fracionais o salto mínimo é 2 kg (par de 1 kg). Semanas sem valor herdam a anterior.
 const LOAD_FROM = 8;
 const LOADS = [
   ['Peso morto romeno com barra', {10:50,12:60,14:60,16:70}],
   ['Peso morto com barra',        {8:60,9:70,10:80,12:90,14:90,16:100}],
   ['Agachamento com barra',       {10:40,12:50,14:50,16:60}],
-  ['Press militar com barra',     {8:20,14:30,20:20}],
-  ['Remo curvado com barra',      {8:40,12:50,16:60}],
+  ['Press militar com barra',     {8:20,9:22,10:24,12:26,14:28,16:30,20:20}],
+  ['Remo curvado com barra',      {8:40,10:45,12:50,14:55,16:60}],
   ['Hip thrust com barra',        {10:60,12:70}],
-  ['Supino com barra',            {10:40,14:50}]
+  ['Supino com barra',            {10:40,12:45,14:50}]
 ];
 function loadFor(name, wk, block){
   if(wk<LOAD_FROM) return '';
@@ -831,8 +831,8 @@ function loadFor(name, wk, block){
 }
 const LOAD_NOTE = ' Pesos indicados: ponto de partida para 2–3 repetições de reserva, não um mínimo. Depois de cada sessão diz-me as repetições que fizeste e como sentiste a última série, e ajusto os pesos das semanas seguintes.';
 const BENCH_NOTE = ' Supino: reforço do peito e do ombro anterior, para equilibrar o trabalho de costas da natação; desce a barra até tocar no peito com controlo, cotovelos a ~45° do tronco, omoplatas encostadas ao banco, e nunca à falha — sem ninguém a ajudar, só com os spotter arms à altura certa. Até o rack chegar faz-se com halteres. Remo: nos dias em que a lombar vier carregada da corrida, troca o remo curvado com barra por remo com haltere apoiado no banco (DB20, 4x8/lado).';
-const RACK_NOTE = ' Sessão completa com o rack: faz primeiro os básicos com barra, com 2–3\' de descanso e 2–3 repetições de reserva; os pares marcados com ⇄ fazem-se alternados (supersérie), com 60–90\" entre exercícios, para caber no tempo. Progressão: quando fechares todas as séries de um básico com 3 de reserva, sobe 10 kg na semana seguinte (o par de 5 kg); no press, sobe primeiro as repetições. Em semana de prova ou depois de uma noite má, tira uma série a cada básico e mantém o peso. Barra de elevações: se o rack a tiver, troca o remo invertido por elevações (com elástico, se ainda não fizeres 6).';
-const BAR_NOTE_B = ' Press militar com barra: começa só com a barra (20 kg). O disco mais pequeno é de 5 kg, por isso o salto seguinte é para 30 kg: primeiro sobe as repetições com 20 kg (4x6 → 4x8 → 5x8) e só depois passa a 30 kg em 4x5. Um par de discos de 1,25 ou 2,5 kg tornava a progressão muito mais suave. Remo curvado: começa com 40 kg, tronco a ~45°, sem balanço. Se o ombro protestar no press, para a série e volta à KB12.';
+const RACK_NOTE = ' Sessão completa com o rack: faz primeiro os básicos com barra, com 2–3\' de descanso e 2–3 repetições de reserva; os pares marcados com ⇄ fazem-se alternados (supersérie), com 60–90\" entre exercícios, para caber no tempo. Progressão: quando fechares todas as séries de um básico com 3 de reserva, sobe 5 kg na semana seguinte (par de 2,5 kg) — no peso morto podem ser 10 kg se sobrar margem; no press e no supino sobe 2–3 kg de cada vez (pares de 1 ou 1,5 kg). Em semana de prova ou depois de uma noite má, tira uma série a cada básico e mantém o peso. Barra de elevações: se o rack a tiver, troca o remo invertido por elevações (com elástico, se ainda não fizeres 6).';
+const BAR_NOTE_B = ' Press militar com barra: começa só com a barra (20 kg) e sobe 2 kg por sessão com os discos fracionais (pares de 1, 1,5 e 2,5 kg) enquanto fechares as séries com 2–3 de reserva; se falhar repetições, repete o peso na sessão seguinte. Remo curvado: começa com 40 kg, tronco a ~45°, sem balanço. Se o ombro protestar no press, para a série e volta à KB12.';
 function strengthWorkout(phase, wk, which){
   // which: 'A' (Tue, lower/posterior) or 'B' (Thu, upper/core/shoulder)
   let block='hipertrofia';

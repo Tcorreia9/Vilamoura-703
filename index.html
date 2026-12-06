@@ -558,6 +558,13 @@ function W(lo,hi,wk){ const f = wk==null ? FTP : (wk>=50 ? wk : ftpWk(wk)); retu
 // Moderado do fartlek: 4:50–5:05 só na semana 2 (já corrida, 22/10: fez 4:34–4:43 com FC 165 média). Da semana 3 em diante sobe para 4:40–4:55 e a recuperação passa de 2' para 1'30 (pedido do Tiago).
 const PACE_MOD_W2 = '4:50–5:05/km';
 const PACE = {rec:'5:45–6:15/km', easy:'5:25–5:50/km', long:'5:20–5:45/km', mod:'4:40–4:55/km', mp:'4:30–4:45/km', thr:'4:15–4:25/km', vo2:'4:05–4:12/km', str:'4:00–4:10/km', rome:'5:15–5:30/km'};
+// Recalibração a 6 dez 2026 — meia do Algarve em 1:26:54 (4:06/km, FC 176, a acelerar até ao fim; recorde): a partir da semana 10 sobem só os ritmos de qualidade.
+// Fáceis, longo, ritmo de maratona relaxado/70.3 (mp) e Roma ficam iguais. As semanas 1–9 mantêm os ritmos com que foram feitas.
+const PACE_FROM = 10;
+const PACE_W10 = Object.assign({}, PACE, {mod:'4:25–4:40/km', thr:'4:05–4:12/km', vo2:'3:50–3:58/km', str:'3:40–3:50/km'});
+function paceWk(wk){ return wk>=PACE_FROM ? PACE_W10 : PACE; }
+const T800 = wk => wk>=PACE_FROM ? '3:04–3:10' : '3:16–3:22';
+const FC_THR = wk => wk>=PACE_FROM ? '~172–178' : '~170–175';
 
 function swimEasyWorkout(short){
   if(short) return {title:'Técnica curta + soltar', duration:35, intensity:'Z1',
@@ -608,6 +615,7 @@ function swimWorkout(phase, wk, slot){
 }
 
 function runQualityWorkout(phase, wk){
+  const PACE = paceWk(wk); // ritmos de qualidade recalibrados a partir da semana 10
   const dl = !!(WEEKTABLE[wk-1] && WEEKTABLE[wk-1].deload);
   if(phase.id==='postrome') return {title:'Trote de recuperação pós-Roma', duration:20, intensity:'Z1 muito fácil (mais lento que 5:45/km)',
     sets:[['Sessão única','20\' muito fácil em terreno plano, sem strides nem ritmo — se as pernas estiverem pesadas, troca por uma caminhada de 30\'']],
@@ -631,14 +639,14 @@ function runQualityWorkout(phase, wk){
   }
   if(phase.id==='build1' && dl) return wk%2
     ? {title:'Intervalos VO2max — descarga', duration:60, intensity:'5x800m rápido',
-       sets:[['Aquec.','15\' Z2 + 4 strides'],['Séries','5x800m a ~'+PACE.vo2+' (800 m em ~3:16–3:22), 2\' trote recup.'],['Retorno','15\' Z1']],
+       sets:[['Aquec.','15\' Z2 + 4 strides'],['Séries','5x800m a ~'+PACE.vo2+' (800 m em ~'+T800(wk)+'), 2\' trote recup.'],['Retorno','15\' Z1']],
        note:'Semana de descarga: mantém-se a intensidade e cortam-se as repetições (5 em vez de 8) — é assim que se alivia sem perder o estímulo (Plews).', tag:'Velocidade · Lorang'}
     : {title:'Ritmo limiar — descarga', duration:60, intensity:'2x15\' limiar',
-       sets:[['Aquec.','15\' Z2'],['Séries','2x15\' a ritmo de limiar ('+PACE.thr+', RPE 6–7/10, FC ~170–175), 3\' trote entre'],['Retorno','15\' Z1']],
+       sets:[['Aquec.','15\' Z2'],['Séries','2x15\' a ritmo de limiar ('+PACE.thr+', RPE 6–7/10, FC '+FC_THR(wk)+'), 3\' trote entre'],['Retorno','15\' Z1']],
        note:'Semana de descarga: mesma intensidade, menos repetições (2 em vez de 3).', tag:'Velocidade · Lorang'};
   if(phase.id==='build1') return {title: wk%2? 'Intervalos VO2max':'Ritmo limiar', duration:80, intensity: wk%2? '8x800m rápido':'3x15\' limiar',
-    sets: wk%2? [['Aquec.','15\' Z2 + 4 strides'],['Séries','8x800m a ~'+PACE.vo2+' (800 m em ~3:16–3:22), 2\' trote recup.'],['Retorno','15\' Z1']]
-              : [['Aquec.','15\' Z2'],['Séries','3x15\' a ritmo de limiar ('+PACE.thr+', RPE 6–7/10, FC ~170–175), 3\' trote entre'],['Retorno','15\' Z1']],
+    sets: wk%2? [['Aquec.','15\' Z2 + 4 strides'],['Séries','8x800m a ~'+PACE.vo2+' (800 m em ~'+T800(wk)+'), 2\' trote recup.'],['Retorno','15\' Z1']]
+              : [['Aquec.','15\' Z2'],['Séries','3x15\' a ritmo de limiar ('+PACE.thr+', RPE 6–7/10, FC '+FC_THR(wk)+'), 3\' trote entre'],['Retorno','15\' Z1']],
     note:'Fase de Velocidade/VO2max (Lorang) — aqui entra o trabalho duro real, sempre com dia fácil a seguir.'+(wk%2?' Se o horário da pista obrigar, podes fazer a força de manhã e esta série à tarde — um intervalo de 6h+ entre as duas é suficiente para não comprometer a qualidade do treino; só evita fazê-las seguidas sem descanso, porque aí as pernas chegam pesadas à pista. Mantém a força mais leve nesse dia (sem ires ao falhanço) para garantir pernas frescas para os 800m.':''), tag:'Velocidade · Lorang'};
   if(phase.id==='build2') return {title:'Blocos a ritmo de 70.3 / maratona', duration: dl?70:100, intensity:'Segmentos a ritmo alvo',
     sets:[['Aquec.','15\' Z2'],['Principal',(dl?3:5)+'x12\' a ritmo alvo de maratona relaxado (~'+PACE.mp+'), 2\' trote entre'],['Retorno','15\' Z1']],

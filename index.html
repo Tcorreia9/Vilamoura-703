@@ -378,7 +378,7 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
   </div>
 
   <div class="stravabox">
-    <div class="txt"><b>Consulta</b>Última recolha automática do Garmin: 03/12 às 20:55. Dados Garmin até 03/12. 🔒 Tendências e as restantes abas desbloqueiam com palavra-passe.</div>
+    <div class="txt"><b>Consulta</b>Última recolha automática do Garmin: 06/12 às 19:51. Dados Garmin até 06/12. 🔒 Tendências e as restantes abas desbloqueiam com palavra-passe.</div>
   </div>
 
   <div class="tabs">
@@ -460,7 +460,7 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
   <footer>Plano gerado com base em metodologias publicamente documentadas de Dan Lorang, Dan Plews, Lance Watson e Kristian Blummenfelt/Olav Bu — adaptado ao teu volume disponível. Ajusta sempre pela tua sensação, sono e histórico de lesões.<span class="fesync" style="display:block"></span></footer>
 </div>
 
-<script>window.__SNAP={"rec":{"data":"2026-12-03","idx":70,"hrv":62,"fcr":55},"sleep":{"data":"2026-12-03","sono":8,"score":60},"acts":[{"data":"2026-11-30","tipo":"virtual_ride","min":67.4},{"data":"2026-12-01","tipo":"running","min":79.1},{"data":"2026-12-01","tipo":"strength_training","min":23.9},{"data":"2026-12-02","tipo":"lap_swimming","min":47},{"data":"2026-12-02","tipo":"road_biking","min":46.4},{"data":"2026-12-03","tipo":"lap_swimming","min":29},{"data":"2026-12-03","tipo":"strength_training","min":27.6}],"asof":"2026-12-03","garminAt":"2026-12-03T20:55:46Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
+<script>window.__SNAP={"rec":{"data":"2026-12-06","idx":73,"hrv":62,"fcr":53},"sleep":{"data":"2026-12-06","sono":5.87,"score":74},"acts":[{"data":"2026-11-30","tipo":"virtual_ride","min":67.4},{"data":"2026-12-01","tipo":"running","min":79.1},{"data":"2026-12-01","tipo":"strength_training","min":23.9},{"data":"2026-12-02","tipo":"lap_swimming","min":47},{"data":"2026-12-02","tipo":"road_biking","min":46.4},{"data":"2026-12-03","tipo":"lap_swimming","min":29},{"data":"2026-12-03","tipo":"strength_training","min":27.6},{"data":"2026-12-05","tipo":"running","min":24.9},{"data":"2026-12-06","tipo":"running","min":86.9}],"asof":"2026-12-06","garminAt":"2026-12-06T19:51:57Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
 <script>
 (function(){
 /* ============ DATE / RACE CONSTANTS ============ */
@@ -976,7 +976,7 @@ function buildDayRaw(weekNum, dowKey){
     if(weekNum===9){
       // Semana 9: troca com quinta por causa da meia maratona de domingo (6 dez) — bike sem impacto à terça, 8x800 m à quinta.
       const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; addAero(b, weekNum, 'tue');
-      b.note = 'Trocado com a corrida de quinta: a meia maratona foi no domingo, por isso a terça fica para a bike, sem impacto, e os 8x800 m passam para quinta. Se as pernas ainda estiverem doridas da meia ou a FC não subir nos blocos, faz 60\' de Z2. ' + (b.note||'');
+      b.note = 'Trocado com a corrida de quinta: a meia maratona foi no domingo, por isso a terça fica para a bike, sem impacto, e a quinta fica com corrida fácil (os 8x800 m saem desta semana). Se as pernas ainda estiverem doridas da meia ou a FC não subir nos blocos, faz 60\' de Z2. ' + (b.note||'');
       const st = strengthWorkout(phase, weekNum, 'B');
       return combine([b, st], 'tue');
     }
@@ -992,10 +992,12 @@ function buildDayRaw(weekNum, dowKey){
   }
   if(dowKey==='thu'){
     if(weekNum===9){
-      const r = runQualityWorkout(phase, weekNum); r.disc='run';
-      r.note = 'Passada de terça para quinta (4 dias depois da meia maratona). Se a FC de repouso estiver 5+ bpm acima do normal ou as pernas ainda pesarem, faz 6x800 m em vez de 8. ' + (r.note||'');
+      // Meia a fundo a 6 dez (1:26:54, TE 5,0): sem VO2max 4 dias depois — corrida fácil + strides (decidido a 6/12).
+      const r = {title:'Corrida fácil + strides — recuperação da meia', duration:50, intensity:'Z2 fácil (5:15–5:40/km)', disc:'run',
+        sets:[['Sessão','40\' em Z2 fácil (5:15–5:40/km), FC abaixo de ~158'],['Strides','6x20" soltos, rápidos mas sem esforço, 1\' a andar/trotar entre'],['Retorno','5\' a trote']],
+        note:'Os 8x800 m saem desta semana: 4 dias depois de uma meia a fundo (1:26:54, Training Effect 5,0) os músculos ainda estão a recuperar, e um VO2max agora custa mais do que rende. O trabalho de velocidade volta na semana 10.', tag:'Recuperação'};
       const st = strengthWorkout(phase, weekNum, 'A');
-      st.note += ' Esta semana a Força A vem à quinta, com a série de pista: faz a força depois da corrida ou com 6h+ de intervalo, sem ires à falha.';
+      st.note += ' Esta semana a Força A vem à quinta, com a corrida fácil: faz a força depois da corrida, sem ires à falha. Se a parte de trás da coxa ainda estiver dorida da meia, peso morto a 60 kg em vez de 70.';
       return combine([r, st], 'thu');
     }
     const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; addAero(b, weekNum, 'thu');

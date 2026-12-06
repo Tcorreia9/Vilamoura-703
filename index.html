@@ -443,12 +443,14 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
     <div class="card">
       <h2>Mobilidade diária</h2>
       <p>Uma rotina curta para cada dia da semana, escolhida pelo treino desse dia. Cada uma dura cerca de <b style="color:var(--text)">10 a 14 minutos</b> — nunca passa os 15 (e o teto são 20). Nos dias apertados escolhe a <b style="color:var(--text)">versão rápida</b> (seletor «Completa | Rápida» por baixo dos dias), só com o essencial (entre 4 e 7 min). Toca no número de um exercício para o marcares como feito.</p>
+      <div class="notebox"><b>Respiração e costelas (rib flare):</b> todas as rotinas começam ou acabam com um exercício de respiração. O objetivo é o mesmo em todos: <b style="color:var(--text)">expirar até ao fim</b> (6–8 s, lábios apertados) até as costelas de baixo descerem e «fecharem», fazer uma pausa curta e só depois inspirar pelo nariz para os lados e para as costas — nunca para o peito nem para os ombros. Com as costelas abertas (rib flare) o diafragma trabalha mal, a expiração fica incompleta e no crol tens de expirar e inspirar no mesmo instante; e a lombar arqueia, o que faz as pernas afundar. Nos alongamentos acima da cabeça (deslizes na parede, dorsal), se as costelas subirem, reduz a amplitude.</div>
     </div>
     <div id="mobBody"></div>
     <div class="card">
       <h2>Regras para tirares proveito</h2>
       <ul class="mobrules">
         <li><b>Tensão suave, nunca dor.</b> Procura 3 a 5 em 10 de desconforto. Respira devagar e expira ao aprofundar.</li>
+        <li><b>Expira mais do que inspiras.</b> Em todos os exercícios a expiração dura o dobro da inspiração e acaba com as costelas em baixo. Na piscina é a mesma regra: tudo para fora debaixo de água antes de virar a cabeça.</li>
         <li><b>Antes de treinar, só movimentos dinâmicos</b> (balanços, ponte, tornozelo). Os alongamentos longos ficam para depois: manter muito tempo um alongamento antes de correr ou pedalar tira potência.</li>
         <li><b>Dor aguda, formigueiro ou bloqueio numa articulação:</b> pára e salta esse exercício. Se voltar a acontecer, fala com um fisioterapeuta.</li>
         <li><b>Dia de prova:</b> só o aquecimento da prova. Depois, para descarregar, «Pernas na parede» e «Joelhos ao peito».</li>
@@ -511,12 +513,12 @@ const WEEKTABLE = [
  {n:6, swim:['mon','wed','fri'], longRun:90, longBike:130, focus:'Pico de volume da base antes da descarga. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso. Quinta: sweet spot 3x20\' na bike; domingo: longo com 3x15\' de tempo.'},
  {n:7, swim:['mon','wed'], longRun:60, longBike:80, deload:true, focus:'Descarga — fecha o bloco Base/Técnica. Terça: reteste de FTP (fim de bloco), com a corrida passada para quinta.'},
  {n:8, swim:['wed','thu','fri'], longRun:85, longBike:115, race:'meia', focus:'Semana de férias. Domingo 6 dez: meia maratona da Maratona do Algarve (Vilamoura); o longo de bike passa para sábado, em Z2 sem séries. Abre Build 1 — entram intervalos de VO2max/limiar controlado. Natação quarta, quinta e sexta; bike: segunda VO2max 5x4\' (FTP 162 W, reteste de 24/11), quarta 60\' fácil e sábado 90\' Z2. A disponibilidade extra das férias vai para Z2, nunca para intensidade: a meia é no domingo.'},
- {n:9, swim:['mon','wed'], longRun:95, longBike:130, focus:'Progressão de intensidade controlada. Terça e quinta trocadas por causa da meia maratona de domingo 6 dez: bike de limiar + Força B à terça, 8x800 m + Força A à quinta.'},
+ {n:9, swim:['mon','wed'], longRun:95, longBike:130, focus:'Progressão de intensidade controlada. Terça e quinta trocadas por causa da meia maratona de domingo 6 dez: bike de limiar + Força B à terça, corrida fácil com strides + Força A à quinta (sem 8x800 m: a meia foi a fundo, em 1:26:54).'},
  {n:10, swim:['mon','wed','fri'], longRun:100, longBike:145, focus:'Semana mais exigente do bloco antes do período natalício. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
  {n:11, swim:['mon','wed'], longRun:65, longBike:90, deload:true, focus:'Semana de Natal — volume reduzido por opção de vida, não por plano.'},
  {n:12, swim:['mon','wed','fri'], longRun:100, longBike:150, focus:'Retoma de intensidade pós-festas. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
  {n:13, swim:['mon','wed'], longRun:70, longBike:100, deload:true, focus:'Descarga — fecha Build 1, transição para o bloco específico. Terça: reteste de FTP (fim de bloco), com a corrida passada para quinta.'},
- {n:14, swim:['mon','wed','fri'], longRun:115, longBike:165, focus:'Abre Build 2 — foco em durabilidade (Roma) e potência de 70.3. Bike: entram as subidas de prova à quinta (as rampas de 1,3–1,8 km do percurso) e blocos a ritmo de prova no longo de domingo, com o FTP-alvo de 180 W. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
+ {n:14, swim:['mon','wed','fri'], longRun:115, longBike:165, focus:'Abre Build 2 — foco em durabilidade (Roma) e potência de 70.3. Bike: entram as subidas de prova à quinta (as rampas de 1,3–1,8 km do percurso) e blocos a ritmo de prova no longo de domingo, com o FTP-alvo de 175 W. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
  {n:15, swim:['mon','wed'], longRun:130, longBike:190, focus:'Longos a crescer — volume mais alto do ciclo começa aqui.'},
  {n:16, swim:['mon','wed','fri'], longRun:100, longBike:140, swimFocus:true, focus:'2ª semana de foco em natação (a 1ª foi a semana 5) — bike/corrida reduzidos para compensar.'},
  {n:17, swim:['mon','wed'], longRun:140, longBike:180, brickRun:60, focus:'Primeiro brick grande — bike+corrida ≈ 4h ao domingo.'},
@@ -554,7 +556,7 @@ const TEST_WEEKS = [2,7,13,19];
 function W(lo,hi,wk){ const f = wk==null ? FTP : (wk>=50 ? wk : ftpWk(wk)); return Math.round(f*lo)+'–'+Math.round(f*hi)+'W'; }
 
 // Ritmos de corrida calibrados com os dados do Garmin (out 2026): maratona de Lisboa 3:13:00 (4:33/km, FC 169), meia de Castro Marim 1:33:14 (4:25/km, FC 176), melhor meia 1:28:07 (4:10/km, 2025),
-// corridas fáceis de Set–Out a 5:32–5:56/km com FC 146–152 (a 5:00–5:20/km a FC média foi 159–167). Forma atual ≈ 3:13 maratona / ~1:33 meia. Recalibrar após qualquer prova/teste novo.
+// corridas fáceis de Set–Out a 5:32–5:56/km com FC 146–152 (a 5:00–5:20/km a FC média foi 159–167). Forma em out ≈ 3:13 maratona / ~1:33 meia — ver a recalibração de 6 dez abaixo.
 // Moderado do fartlek: 4:50–5:05 só na semana 2 (já corrida, 22/10: fez 4:34–4:43 com FC 165 média). Da semana 3 em diante sobe para 4:40–4:55 e a recuperação passa de 2' para 1'30 (pedido do Tiago).
 const PACE_MOD_W2 = '4:50–5:05/km';
 const PACE = {rec:'5:45–6:15/km', easy:'5:25–5:50/km', long:'5:20–5:45/km', mod:'4:40–4:55/km', mp:'4:30–4:45/km', thr:'4:15–4:25/km', vo2:'4:05–4:12/km', str:'4:00–4:10/km', rome:'5:15–5:30/km'};
@@ -902,7 +904,7 @@ function openWaterWorkout(){
     sets:[['Antes de entrar','Aquece 5\' em terra (mobilidade de ombro) — a água fria/agitada não perdoa um ombro frio'],
           ['Sighting','8–10x levanta a cabeça a cada 6–8 braçadas para encontrar uma referência, sem perder o ritmo'],
           ['Contínuo','20–25\' a ritmo sustentável de prova, o mais parecido possível com o contexto de Vilamoura (fato se o usares na prova)'],
-          ['Saída em massa','4x30\" forte a simular arranque em grupo, com recuperação a nadar fácil']],
+          ['Saída em massa','4x30\" forte a simular arranque em grupo, com 1\'30 a nadar fácil entre cada (o tempo de a respiração voltar ao normal)']],
     note:'Sessão de fim de semana, extra às de piscina (só é possível fazer isto ao fim de semana). Prioriza-a sempre que tiveres acesso a águas abertas; se a semana vier pesada, faz esta em vez da natação de piscina mais fácil (segunda ou sexta) em vez de somares as duas. Se não tiveres acesso, fica só a piscina.', tag:'Águas abertas · Watson'};
 }
 
@@ -984,7 +986,7 @@ function buildDayRaw(weekNum, dowKey){
     if(weekNum===9){
       // Semana 9: troca com quinta por causa da meia maratona de domingo (6 dez) — bike sem impacto à terça, 8x800 m à quinta.
       const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; addAero(b, weekNum, 'tue');
-      b.note = 'Trocado com a corrida de quinta: a meia maratona foi no domingo, por isso a terça fica para a bike, sem impacto, e a quinta fica com corrida fácil (os 8x800 m saem desta semana). Se as pernas ainda estiverem doridas da meia ou a FC não subir nos blocos, faz 60\' de Z2. ' + (b.note||'');
+      b.note = 'Esta semana a sessão de qualidade da bike vem à terça, 2 dias depois da meia: sem impacto, é o treino que as pernas aguentam melhor. Se ainda estiverem doridas ou a FC não subir nos blocos, faz 60\' de Z2. ' + (b.note||'');
       const st = strengthWorkout(phase, weekNum, 'B');
       return combine([b, st], 'tue');
     }
@@ -1113,6 +1115,8 @@ function trackShoeKey(wk){ const r = wk % 3; return r===1 ? 'evosl' : (r===2 ? '
 
 function shoeFor(it, k, wk){
   if(it.isStrength || it.rest) return null;
+  const dsc = disciplineOf(it, k); if(dsc!=='run' && dsc!=='brick') return null; // só corrida leva sapatilhas (bike, natação e força nunca)
+  if((it.title||'').indexOf('Corrida fácil')===0) return {key:'nova', why:'corrida fácil de recuperação'};
   const ph = phaseOf(wk).id, t = it.title||'';
   if(t.indexOf('Corrida off-bike')===0) return wk===24 ? {key:'race', why:'ensaio geral com o par de prova + T2 simulada — não uses este par noutros treinos'} : {key:'zoom', why:'ritmo alvo 70.3 off-bike'};
   if(t.indexOf('DIA DA PROVA')>=0) return {key:'race', why:'só o par de prova, já testado em pelo menos um longo ou brick'};
@@ -1169,15 +1173,19 @@ function telmaSwim(wk, dowKey){
   else if(wk<=19){ drill=300; kick = fri?100:200; crol = fri?500:800; crolTxt = fri?'5x100 fácil, 20" desc.':(wk>=18?'1x800 contínuo, ao ritmo que aguentas até ao fim':'2x400, 30" desc.'); }
   else if(wk<=23){ crol = fri?300:500; crolTxt = fri?'3x100 fácil':'5x100 fácil, 20" desc.'; }
   else { drill=300; crol=800; crolTxt='1x800 contínuo a ritmo de prova (sente o ritmo, sem forçar)'; }
+  if(wk>=11 && wk<=13 && !fri) crolTxt = '4x100 (20" desc.) + 1x300 contínuo (30" antes do 300)';
+  if(wk>=20 && wk<=23 && fri) crolTxt = '3x100 fácil, 20" desc.';
   const total = drill+kick+crol; dur = Math.round(total/100*4.2/5)*5;
+  const R9 = wk>=9; // descansos explícitos a partir da semana 9
   const D = TELMA_DRILLS[(wk*2+(fri?1:0)) % TELMA_DRILLS.length];
   const kickTxt = wk>=14 ? kick+' m alternando 50 m com prancha e 50 m de lado com barbatanas' : kick+' m com prancha, braços esticados; cara na água a expirar e levanta só para inspirar';
   const kickAcc = wk>=14 ? 'Pullkick (prancha) + barbatanas' : 'Pullkick (prancha)';
   const sets = [
-    ['Exercício — '+drill+' m', D[0]+' · Acessórios: '+D[1]],
-    ['Pernada — '+kick+' m', kickTxt+' · Acessórios: '+kickAcc],
+    ['Exercício — '+drill+' m', D[0]+(R9?' · Em '+(drill/50)+'x50, 20–30" desc.':'')+' · Acessórios: '+D[1]],
+    ['Pernada — '+kick+' m', kickTxt+(R9?' · Em '+(kick/50)+'x50, 20" desc.':'')+' · Acessórios: '+kickAcc],
     ['Crol — '+crol+' m', crolTxt+' · Sem acessórios; o último 100 m pode ser com pull buoy para sentir a rotação']
   ];
+  if(R9) sets.push(['Descanso','1\' entre partes (exercício → pernada → crol). Regra: só arrancas a repetição seguinte depois de 2–3 respirações calmas e completas, a expirar até ao fim; se o descanso indicado não chegar, estica até 45".']);
   if(wk>=10 && wk<=13 && !fri) sets.push(['Respiração no crol','Em 2 dos 100 m: os primeiros 15 m fortes, depois acalma a respiração em 3 braçadas — é o que falhou na partida do super sprint']);
   if(wk>=14 && wk<=19 && !fri) sets.push(['Orientação no crol','No crol contínuo, levanta a cabeça a cada 6–8 braçadas (sighting) sem perder o ritmo da respiração']);
   return {title: (fri?'Técnica curta':'Técnica + crol')+' — '+total+' m', duration:dur, intensity:'Estrutura '+COACH.da, disc:'swim', sets,
@@ -1769,7 +1777,7 @@ function mfSvg(p,label){ return mfFrames([{p:p,c:label}])[0]; }
 /* ===== Mobilidade — exercícios (poses + texto) ===== */
 const MOB_EX={
 gato:{n:'Gato-camelo', alvo:'Coluna torácica e lombar', dose:'10 repetições lentas', sec:60,
-  passos:['Em quatro apoios: mãos sob os ombros e joelhos sob as ancas.','Expira e arredonda as costas, queixo ao peito (gato) — 3 a 4 s.','Inspira e deixa o peito descer, olhar em frente (camelo) — 3 a 4 s.'],
+  passos:['Em quatro apoios: mãos sob os ombros e joelhos sob as ancas.','Expira até ao fim e arredonda as costas, queixo ao peito (gato) — sente as costelas a fechar, 4 a 6 s.','Inspira e deixa o peito descer, olhar em frente (camelo) — 3 a 4 s.'],
   sente:'A coluna a «abrir» vértebra a vértebra, sem dor.', evita:'Mover só o pescoço ou os ombros; fazer depressa.',
   fr:(()=>{ const b={floor:76,hip:[38,55],ln:[90,178,180],af:[90,90],an:[90,90]};
     return [{c:'Gato', p:Object.assign({},b,{tor:[-30,25],hd:45,hl:['mid'],ar:[[50,36,50,28,0]]})},
@@ -1781,7 +1789,7 @@ rot:{n:'Rotação torácica em quatro apoios', alvo:'Coluna torácica, ombros', 
     return [{c:'Início', p:Object.assign({},b,{an:[100,-35],hd:-10})},
             {c:'Abre e roda', p:Object.assign({},b,{an:[-85,15],hd:-55,tor:[-3,-14],hl:['sh'],ar:[[52,66,54,44,-6]]})}]; })()},
 dorsal:{n:'Dorsal na parede (corpo em L)', alvo:'Dorsais, ombros, torácica', dose:'40 segundos', sec:60,
-  passos:['De pé, a um passo da parede, mãos na parede à altura dos ombros.','Recua as ancas e baixa o peito até o tronco ficar paralelo ao chão, braços esticados.','Empurra as mãos contra a parede e as ancas para trás; respira para as costelas.'],
+  passos:['De pé, a um passo da parede, mãos na parede à altura dos ombros.','Recua as ancas e baixa o peito até o tronco ficar paralelo ao chão, braços esticados.','Empurra as mãos contra a parede e as ancas para trás; costelas para baixo (não deixes a barriga cair) e respira para as costas, expirando tudo.'],
   sente:'Alongamento ao longo das costas e debaixo das axilas.', evita:'Arquear a lombar; deixar o pescoço cair — mantém a cabeça entre os braços.',
   fr:[{c:'Mantém', p:{floor:82,wall:84,wallTop:20,hip:[34,42],tor:0,hd:12,lf:{to:[32,79],ft:0},ln:{to:[34,79],ft:0},an:[0,0],hl:['sh'],ar:[[20,44,11,44,0],[52,52,52,60,0]]}}]},
 peitoral:{n:'Peitoral no caixilho da porta', alvo:'Peitoral, parte da frente do ombro', dose:'30 segundos por lado (ou os dois lados juntos)', sec:80,
@@ -1791,7 +1799,7 @@ peitoral:{n:'Peitoral no caixilho da porta', alvo:'Peitoral, parte da frente do 
      bg:'<line class="mf-wall" x1="40" y1="6" x2="40" y2="78"/><line class="mf-wall" x1="80" y1="6" x2="80" y2="78"/>',
      hl:[[54,25,6],[66,25,6]], fg:'<circle class="mf-ar" cx="60" cy="27" r="4"/><circle class="mf-ah" cx="60" cy="27" r="1.4"/>'}}]},
 wall:{n:'Deslizes na parede (W → Y)', alvo:'Omoplatas, ombros, torácica', dose:'10 repetições lentas', sec:60,
-  passos:['Costas, nuca e sacro encostados à parede, braços em «W», antebraços na parede.','Desliza os braços para cima até ao «Y», sem descolar as costas nem as costelas.','Volta ao «W» a controlar. Se perderes o contacto da parede, reduz a amplitude.'],
+  passos:['Costas, nuca e sacro encostados à parede, braços em «W», antebraços na parede.','Expira enquanto deslizas os braços para cima até ao «Y», sem descolar as costas nem deixar as costelas abrir; inspira ao descer.','Volta ao «W» a controlar. Se perderes o contacto da parede, reduz a amplitude.'],
   sente:'Trabalho entre as omoplatas e abertura dos ombros.', evita:'Arquear a lombar; encolher os ombros ao subir.',
   fr:(()=>{ const b={t:'front',floor:82,hip:[60,45],lL:[97,90],lR:[83,90],box:[[30,2],[90,82]],bg:'<rect class="mf-wallbg" x="30" y="2" width="60" height="80" rx="3"/>'};
     return [{c:'W', p:Object.assign({},b,{aL:[160,-100],aR:[20,-80],hl:[[53,28,6],[67,28,6]],ar:[[34,22,34,10,0],[86,22,86,10,0]]})},
@@ -1878,29 +1886,54 @@ pernas:{n:'Pernas na parede', alvo:'Descarga das pernas, retorno venoso', dose:'
   passos:['Deita-te de costas com o rabo perto da parede e sobe as pernas na vertical.','Braços relaxados ao lado do corpo, ombros no chão.','Respira devagar pelo nariz; fecha os olhos se quiseres.'],
   sente:'Pernas leves; descontração geral.', evita:'Forçar as pernas para esticarem ao máximo; se formigar, dobra os joelhos.',
   fr:[{c:'Mantém', p:{floor:80,wall:94,wallTop:10,hip:[86,76],tor:180,hd:180,ln:[-90,-90,0],an:[0,0],hl:['cN']}}]},
-resp:{n:'Respiração diafragmática', alvo:'Relaxamento, diafragma, costelas', dose:'8 respirações lentas', sec:90,
-  passos:['Deitado de costas, joelhos dobrados; uma mão no peito, outra na barriga.','Inspira pelo nariz 4 s a encher a barriga (a mão da barriga sobe).','Expira devagar pela boca 6 s; a barriga desce.'],
-  sente:'A barriga sobe mais do que o peito; ritmo calmo.', evita:'Elevar os ombros; respirar só pelo peito.',
-  fr:[{c:'Inspira ↑ / expira ↓', p:{floor:76,hip:[64,72],tor:180,hd:180,ln:[-60,80,0],an:[-8,4],hl:[[52,68,5]],ar:[[44,62,44,54,0],[60,54,60,62,0]]}}]}
-};
+r9090:{n:'Respiração 90/90 com pés na parede', alvo:'Diafragma, costelas para baixo (rib flare), abdominais profundos', dose:'5 respirações completas', sec:90,
+  passos:['Deitado de costas, pés na parede com ancas e joelhos a 90°. Encosta a lombar ao chão sem a esmagar; mãos nas costelas de baixo, de lado.','Puxa ligeiramente os calcanhares para baixo contra a parede (sentes a parte de trás da coxa) e deixa a bacia rodar um pouco, o cóccix a subir 1–2 cm.','Inspira pelo nariz 4 s para as costas e para os lados das costelas, não para o peito. Expira pela boca, lábios apertados, 6–8 s, até ao fim: as costelas descem e fecham sob as mãos. Pausa 2–3 s sem ar antes de inspirar.'],
+  sente:'As costelas de baixo a descer e a «fechar» na expiração; abdominais a trabalhar no fim do ar; costas largas a encher na inspiração.', evita:'Arquear a lombar ou empurrar a barriga para fora; subir os ombros; inspirar à pressa depois da pausa.',
+  fr:[{c:'Expira: costelas para baixo', p:{floor:80,wall:89,wallTop:40,hip:[70,76],tor:180,hd:180,ln:[-90,0,-90],lf:[-92,2,-90],an:[8,0],hl:['mid'],ar:[[57,62,57,71,0]]}}]},
+croc:{n:'Respiração de crocodilo', alvo:'Diafragma, expansão das costas e da lombar', dose:'8 respirações lentas', sec:75,
+  passos:['Deitado de barriga para baixo, testa apoiada nas mãos, ombros soltos.','Inspira pelo nariz 4 s e sente a barriga a empurrar o chão e a zona lombar e os lados da cintura a subir.','Expira 6 s pela boca até ao fim, sem pressa; pausa 2 s.'],
+  sente:'A lombar e os lados da cintura a subirem na inspiração — é o diafragma a descer, não o peito a subir.', evita:'Levantar a cabeça ou os ombros; encher só o peito.',
+  fr:[{c:'Inspira: costas sobem', p:{floor:76,hip:[44,72],tor:-2,hd:4,ln:[180,180,95],an:{to:[78,76],bend:-1},hl:['mid'],ar:[[50,66,50,58,0],[60,66,60,58,0]]}}]},
+crianca:{n:'Respiração na posição de criança', alvo:'Costas e costelas de trás, diafragma', dose:'6 respirações para as costas', sec:60,
+  passos:['De joelhos, senta-te nos calcanhares e leva o tronco à frente, testa no chão (ou numa almofada), braços esticados à frente.','Inspira pelo nariz para as costas: sente as costelas de trás a abrir e a subir.','Expira devagar até ao fim e deixa o peito afundar entre os braços.'],
+  sente:'As costas a «encher como um balão» na inspiração; alongamento suave da lombar e dos dorsais.', evita:'Respirar para a barriga ou para o peito; forçar a anca aos calcanhares se doer o joelho.',
+  fr:[{c:'Inspira para as costas', p:{floor:78,hip:[36,62],tor:[20,14],hd:25,ln:[57,180,180],an:{to:[86,77],bend:1},hl:['mid'],ar:[[48,57,46,48,0]]}}]},
+deadbugx:{n:'Dead bug com expiração total', alvo:'Abdominais profundos, controlo das costelas (rib flare)', dose:'6 por lado', sec:75,
+  passos:['Deitado de costas, braços para o teto, ancas e joelhos a 90°. Expira tudo: costelas para baixo e lombar encostada ao chão.','Mantendo as costelas em baixo, estica um braço para trás da cabeça e a perna contrária à frente, a expirar durante a descida.','Volta ao centro, inspira pelo nariz sem deixar as costelas abrir, e troca de lado.'],
+  sente:'Barriga firme e lombar sempre no chão; o braço só desce até onde as costelas não sobem.', evita:'Arquear a lombar ou deixar as costelas «saltar» quando o braço vai atrás da cabeça — se acontecer, encurta o movimento.',
+  fr:(()=>{ const b={floor:76,hip:[66,72],tor:180,hd:180,hl:['mid']};
+    return [{c:'Início: expira tudo', p:Object.assign({},b,{ln:[-90,0,-90],lf:[-92,2,-90],an:[-90,-90],af:[-92,-92],ar:[[53,60,53,68,0]]})},
+            {c:'Braço atrás e perna à frente', p:Object.assign({},b,{ln:[-90,0,-90],lf:[-6,-4,-60],an:[-90,-90],af:[-172,-174]})}]; })()},
+quadexp:{n:'Quatro apoios a empurrar o chão', alvo:'Serrátil, costelas para baixo, expiração completa', dose:'3 × 4 respirações', sec:75,
+  passos:['Em quatro apoios, mãos sob os ombros e joelhos sob as ancas. Empurra o chão: as omoplatas afastam-se e as costas altas arredondam um pouco.','Expira até ao fim pela boca: sente as costelas descerem e a barriga «puxar» para dentro.','Inspira pelo nariz para as costas, sem deixar o peito afundar entre os braços. 4 respirações, descansa e repete.'],
+  sente:'Trabalho debaixo das axilas (serrátil) e na barriga; as costas a encher na inspiração.', evita:'Deixar o peito cair entre os ombros; arquear a lombar; prender a respiração.',
+  fr:[{c:'Empurra e expira', p:{floor:76,hip:[38,55],ln:[90,178,180],af:[90,90],an:[90,90],tor:[-14,8],hd:40,hl:['mid'],ar:[[64,64,64,72,0],[50,42,50,34,0]]}}]},
+lateral:{n:'Respiração lateral em flexão', alvo:'Intercostais e lados das costelas, grande dorsal', dose:'4 respirações por lado', sec:60,
+  passos:['De pé, pés à largura das ancas. Leva um braço acima da cabeça e inclina o tronco para o lado contrário.','Mantém as costelas de baixo do lado de dentro «fechadas»; inspira pelo nariz para o lado esticado, a sentir as costelas a abrir.','Expira até ao fim sem perder a inclinação; troca de lado ao fim de 4 respirações.'],
+  sente:'As costelas do lado esticado a afastarem-se na inspiração; alongamento do braço até à anca.', evita:'Rodar o tronco ou arquear a lombar; encolher o ombro de baixo.',
+  fr:[{c:'Inspira para o lado esticado', p:{t:'front',floor:82,hip:[60,45],tor:-102,hd:-108,aL:[-120,-135],aR:[95,95],lL:[97,90],lR:[83,90],hl:[[54,32,6]],ar:[[50,32,42,30,0]]}}]},
+resp:{n:'Respiração diafragmática 360°', alvo:'Diafragma, costelas de baixo, relaxamento', dose:'8 respirações lentas', sec:90,
+  passos:['Deitado de costas, joelhos dobrados e pés no chão; mãos de lado nas costelas de baixo, polegares para trás.','Inspira pelo nariz 4 s: as costelas abrem para os lados e para trás contra as mãos, e a barriga sobe um pouco. O peito e os ombros não se mexem.','Expira pela boca, lábios apertados, 6–8 s até ficares sem ar: as costelas descem e fecham, a barriga aperta no fim. Pausa 2 s e repete.'],
+  sente:'As mãos a afastarem-se na inspiração e a juntarem-se na expiração; o fim da expiração a ativar os abdominais.', evita:'Elevar os ombros ou o peito; arquear a lombar para «encher mais»; cortar a expiração a meio.',
+  fr:[{c:'Inspira ↔ / expira ↓', p:{floor:76,hip:[64,72],tor:180,hd:180,ln:[-60,80,0],an:[-8,4],hl:[[52,68,5]],ar:[[44,62,44,54,0],[60,54,60,62,0]]}}]}};
 
 /* ===== Mobilidade — rotinas por dia ===== */
 /* [exercício, essencial(1/0), 'a' = antes do treino | 'd' = depois] */
 const MOB_DAYS={
- mon:{foco:'Ombros, dorsais e anca', quando:'Depois da natação ou à noite.', porque:'Dia de natação (+ rolo): soltar ombros, torácica e anca ajuda a braçada e a posição na bike.',
-   ex:[['gato',1],['rot',1],['dorsal',0],['peitoral',1],['wall',0],['pescoco',0],['retracao',0],['flexAnca',1]]},
- tue:{foco:'Anca, tornozelos e glúteos', quando:'Os 4 primeiros antes da corrida/força (são dinâmicos); os restantes depois.', porque:'Corrida de qualidade + força de pernas: anca e tornozelos livres, glúteos «acordados» e pernas relaxadas depois.',
-   ex:[['swing',1,'a'],['tornozelo',1,'a'],['agach',0,'a'],['ponte',1,'a'],['flexAnca',1,'d'],['fig4',0,'d'],['gemeos',0,'d'],['soleo',0,'d']]},
- wed:{foco:'Torácica, ombros e pescoço', quando:'Depois da natação ou à noite.', porque:'Natação de qualidade: ombros, torácica e pescoço (respirar para os lados) a trabalhar bem; isquiotibiais para a bike de quinta.',
-   ex:[['gato',0],['rot',1],['wall',1],['peitoral',1],['dorsal',0],['retracao',0],['pescoco',0],['isquios',0]]},
- thu:{foco:'Costas, anca e glúteos', quando:'Depois da bike e da força (ou à noite).', porque:'Bike com tronco inclinado + força de tronco/ombro: abrir a frente da anca, aliviar a lombar e soltar o peito.',
-   ex:[['gato',1],['esfinge',1],['flexAnca',1],['quad',0],['fig4',0],['torcao',0],['peitoral',0],['rot',0]]},
- fri:{foco:'Reset do corpo todo', quando:'À noite, antes de dormir — sem pressa.', porque:'Dia de descanso: soltar sem acrescentar carga, respirar e descomprimir antes do longo de sábado.',
-   ex:[['resp',0],['joelhos',0],['torcao',0],['borboleta',0],['pernas',1],['dorsal',0],['gato',1],['agach',1]]},
- sat:{foco:'Pernas e pés depois do longo', quando:'Os balanços (1.º) antes de correr; o resto depois do longo, com o corpo ainda quente.', porque:'Longo de corrida: repor comprimento nos gémeos, isquiotibiais, quadríceps e anca, e descarregar as pernas.',
-   ex:[['swing',0,'a'],['gemeos',1,'d'],['soleo',0,'d'],['isquios',0,'d'],['quad',0,'d'],['fig4',1,'d'],['flexAnca',1,'d'],['borboleta',0,'d'],['pernas',1,'d']]},
- sun:{foco:'Anca, lombar e pescoço depois da bike', quando:'Depois do longo de bike.', porque:'Muitas horas na posição aero: abrir anca e peito, estender a lombar, soltar pescoço e trapézios.',
-   ex:[['flexAnca',1],['esfinge',1],['gato',0],['retracao',0],['pescoco',1],['peitoral',0],['quad',0],['fig4',0],['isquios',0],['rot',0]]}
+ mon:{foco:'Respiração, ombros e torácica', quando:'Depois da natação ou à noite.', porque:'Dia de natação (+ rolo): primeiro fechar as costelas e expirar até ao fim, depois soltar ombros e torácica — a braçada acima da cabeça sem as costelas a abrir.',
+   ex:[['r9090',1],['gato',1],['rot',1],['wall',1],['peitoral',0],['dorsal',0],['retracao',0],['flexAnca',0]]},
+ tue:{foco:'Anca, tornozelos e controlo do tronco', quando:'Os 4 primeiros antes da corrida/força (são dinâmicos); os restantes depois.', porque:'Treino de qualidade + força: dead bug a expirar para o tronco firme sem arquear, anca e tornozelos livres; depois, respiração de crocodilo para baixar a ativação.',
+   ex:[['swing',1,'a'],['tornozelo',1,'a'],['deadbugx',1,'a'],['ponte',1,'a'],['croc',1,'d'],['flexAnca',0,'d'],['fig4',0,'d'],['gemeos',0,'d']]},
+ wed:{foco:'Respiração para nadar: costelas e ombros', quando:'Antes da aula (os 2 primeiros) ou à noite.', porque:'Dia de aula: expiração completa e costelas para baixo são a base de respirar bem no crol — sem rib flare as pernas afundam menos e a inspiração cabe na janela da braçada.',
+   ex:[['r9090',1],['quadexp',1],['lateral',1],['rot',0],['wall',0],['peitoral',0],['retracao',0],['isquios',0]]},
+ thu:{foco:'Costas, anca e respiração', quando:'Depois da bike e da força (ou à noite).', porque:'Bike com tronco inclinado + força: abrir a frente da anca, respirar para as costas para aliviar a lombar e fechar as costelas depois dos exercícios acima da cabeça.',
+   ex:[['crianca',1],['gato',1],['flexAnca',1],['deadbugx',0],['quad',0],['fig4',0],['torcao',0],['peitoral',0]]},
+ fri:{foco:'Reset: respiração e corpo todo', quando:'À noite, antes de dormir — sem pressa.', porque:'Dia mais leve: treinar a expiração longa (acalma o sistema nervoso e melhora o sono) e descomprimir antes do longo de sábado.',
+   ex:[['resp',1],['r9090',1],['crianca',0],['joelhos',0],['torcao',0],['borboleta',0],['pernas',1]]},
+ sat:{foco:'Pernas e pés depois do longo', quando:'Os balanços (1.º) antes de correr; o resto depois do longo, com o corpo ainda quente.', porque:'Longo de corrida: repor comprimento nos gémeos, isquiotibiais e anca, e acabar deitado a respirar devagar para descarregar.',
+   ex:[['swing',0,'a'],['gemeos',1,'d'],['soleo',0,'d'],['isquios',0,'d'],['quad',0,'d'],['fig4',1,'d'],['flexAnca',1,'d'],['croc',0,'d'],['pernas',1,'d']]},
+ sun:{foco:'Anca, costas e pescoço depois da bike', quando:'Depois do longo de bike.', porque:'Horas na posição aero: abrir a anca, respirar para as costas em vez de estender a lombar (a extensão abre as costelas) e soltar pescoço e trapézios.',
+   ex:[['r9090',1],['flexAnca',1],['crianca',1],['gato',0],['retracao',0],['pescoco',1],['peitoral',0],['fig4',0]]}
 };
 const MOB_DOWS=['mon','tue','wed','thu','fri','sat','sun'], MOB_SHORT={mon:'Seg',tue:'Ter',wed:'Qua',thu:'Qui',fri:'Sex',sat:'Sáb',sun:'Dom'};
 const MOB_LIMIT=15, MOB_MAX=20;

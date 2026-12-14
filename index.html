@@ -378,7 +378,7 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
   </div>
 
   <div class="stravabox">
-    <div class="txt"><b>Consulta</b>Última recolha automática do Garmin: 13/12 às 16:04. Dados Garmin até 13/12. 🔒 Tendências e as restantes abas desbloqueiam com palavra-passe.</div>
+    <div class="txt"><b>Consulta</b>Última recolha automática do Garmin: 14/12 às 08:32. Dados Garmin até 14/12. 🔒 Tendências e as restantes abas desbloqueiam com palavra-passe.</div>
   </div>
 
   <div class="tabs">
@@ -462,7 +462,7 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
   <footer>Plano gerado com base em metodologias publicamente documentadas de Dan Lorang, Dan Plews, Lance Watson e Kristian Blummenfelt/Olav Bu — adaptado ao teu volume disponível. Ajusta sempre pela tua sensação, sono e histórico de lesões.<span class="fesync" style="display:block"></span></footer>
 </div>
 
-<script>window.__SNAP={"rec":{"data":"2026-12-13","idx":68,"hrv":55,"fcr":54},"sleep":{"data":"2026-12-13","sono":8.63,"score":83},"acts":[{"data":"2026-12-07","tipo":"lap_swimming","min":32.3},{"data":"2026-12-09","tipo":"lap_swimming","min":43},{"data":"2026-12-10","tipo":"virtual_ride","min":76.2},{"data":"2026-12-10","tipo":"strength_training","min":26.9},{"data":"2026-12-13","tipo":"virtual_ride","min":100.2},{"data":"2026-12-13","tipo":"running","min":31}],"asof":"2026-12-13","garminAt":"2026-12-13T16:04:29Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
+<script>window.__SNAP={"rec":{"data":"2026-12-14","idx":72,"hrv":58,"fcr":54},"sleep":{"data":"2026-12-14","sono":8.52,"score":84},"acts":[{"data":"2026-12-14","tipo":"lap_swimming","min":33.3}],"asof":"2026-12-14","garminAt":"2026-12-14T08:32:07Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
 <script>
 (function(){
 /* ============ DATE / RACE CONSTANTS ============ */
@@ -923,6 +923,16 @@ function buildDayRaw(weekNum, dowKey){
     if(dowKey==='tue'){ const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; return combine([b], 'tue'); }
     if(dowKey==='thu'){ const r = runQualityWorkout(phase, weekNum); r.disc='run'; return combine([r], 'thu'); }
     if(dowKey==='sat'){ const rd = restDayObj(); rd.disc='rest'; return combine([rd], 'sat'); }
+  }
+  if(weekNum===10 && (dowKey==='mon' || dowKey==='tue')){
+    // Semana 10: a pedalada fácil de segunda passa para terça ao almoço (corrida + força de manhã) — pedido do Tiago a 14/12.
+    if(dowKey==='mon'){ const s = swimWorkout(phase, weekNum); s.disc='swim'; return combine([s], 'mon'); }
+    const r = runQualityWorkout(phase, weekNum); r.disc='run';
+    const st = strengthWorkout(phase, weekNum, 'A');
+    st.note += ' Hoje de manhã, logo a seguir à corrida: a primeira com agachamento com barra — acerta a altura dos suportes (barra à altura do meio do peito) e dos spotter arms (abaixo da posição mais funda do agachamento) antes de carregar.';
+    const sp = spinWorkout(phase, weekNum); sp.disc='bike';
+    sp.note = 'Passada de segunda para hoje, por volta do almoço, depois da corrida e da força da manhã: é só para soltar as pernas — Z2 baixo, cadência alta, nada de esforço. Se a corrida e a força deixarem as pernas muito carregadas, 30\' chegam. ' + (sp.note||'');
+    return combine([r, st, sp], 'tue');
   }
   if(weekNum===9 && dowKey==='sun'){
     // Semana 9: o longo de corrida de sábado não se fez — domingo passa a brick (pedido do Tiago a 13/12).

@@ -713,7 +713,7 @@ function bikeQualityWorkout(phase, wk){
       const pct = Math.round(c.lo*100)+'–'+Math.round(c.hi*100)+'% FTP';
       return {title:'VO2max bike — '+c.reps+'x'+c.len+'\'', duration:tot(c.reps,c.len,c.rec,15,15), intensity:c.reps+'x'+c.len+'\' @ '+pct,
         sets:[['Aquec.','15\' Z2 + 3 arrancos de 10"'],['Séries',c.reps+'x'+c.len+'\' quase máximo ('+w(c.lo,c.hi)+', RPE 8/10), '+c.rec+'\' Z1 entre'],['Retorno','15\' Z1']],
-        note:'Fase de Velocidade/VO2max — sobe o teto aeróbio que depois sustenta o limiar e o ritmo de prova. É a sessão mais dura da bike no bloco (o domingo trabalha o sweet spot). Os watts seguem o FTP-alvo do bloco ('+F+' W): se o reteste da semana 7 ficar abaixo, usa a sensação (RPE 8) e ajusta-se o valor.'+goal, tag:'Velocidade · Lorang'};
+        note:'Fase de Velocidade/VO2max — sobe o teto aeróbio que depois sustenta o limiar e o ritmo de prova. É a sessão mais dura da bike no bloco (o domingo trabalha o sweet spot). '+(wk<=10 ? 'Os watts seguem o FTP-alvo do bloco ('+F+' W): se o reteste da semana 7 ficar abaixo, usa a sensação (RPE 8) e ajusta-se o valor.' : 'Os watts seguem o FTP do bloco ('+F+' W, reteste de 24/11); se o RPE passar de 8 antes do último bloco, baixa 3–5 W em vez de acabar degradado.')+''+goal, tag:'Velocidade · Lorang'};
     }
     // semanas ímpares (não descarga): limiar controlado
     const n = wk>=13 ? 15 : 12; // semana 13 (Build 1 prolongado): 3x15'
@@ -756,7 +756,7 @@ function spinWorkout(phase, wk, dOver){
 // Blocos dentro do longo de domingo: semana → [repetições, minutos, fração mín., fração máx., descrição]
 const LONGQ = {3:[2,15,.76,.85,'tempo'], 6:[3,15,.76,.85,'tempo'],
   8:[2,15,.88,.94,'sweet spot'], 9:[3,15,.88,.94,'sweet spot'], 10:[2,25,.88,.94,'sweet spot'], 12:[2,25,.88,.94,'sweet spot'],
-  14:[2,20,.75,.82,'ritmo de prova'], 15:[3,20,.75,.82,'ritmo de prova'], 16:[2,20,.75,.82,'ritmo de prova'], 17:[2,20,.75,.82,'ritmo de prova'], 18:[3,20,.75,.82,'ritmo de prova'],
+  13:[2,30,.88,.94,'sweet spot'], 14:[3,20,.88,.94,'sweet spot'], 15:[2,15,.88,.94,'sweet spot'], 16:[2,20,.75,.82,'ritmo de prova'], 17:[2,20,.75,.82,'ritmo de prova'], 18:[3,20,.75,.82,'ritmo de prova'],
   24:[2,15,.75,.82,'ritmo de prova']};
 
 // Posição aero com as extensões de clip-on (curtas): exposição progressiva nas sessões de bloco; a potência na posição aero costuma ser 3–8 % menor no início e recupera com o treino.
@@ -775,7 +775,7 @@ function addAero(it, wk, kind){
 }
 
 // Longos de bike no rolo até ao fim de janeiro (semana 17, que acaba a 31/01/2027); estrada a partir da semana 18 (1/02/2027).
-const LONG_ROLO_ATE = 17;
+const LONG_ROLO_ATE = 16; // semana 16 acaba a 31 jan: longos no rolo até ao fim de janeiro, estrada a partir de fevereiro (semana 17)
 function longBikeWorkout(phase, wk, durMin, isBrick){
   if(durMin===0) return {title:'Descanso de bike', duration:0, intensity:'—', sets:[['Nota','Sem bike longo esta semana.']], note:'', tag:''};
   let intensity='Z2 fácil';
@@ -786,7 +786,7 @@ function longBikeWorkout(phase, wk, durMin, isBrick){
     intensity = 'Z2 + '+what;
     extra=[[wk>=8?'Blocos':'Dentro do rolo', q[0]+'x'+q[1]+'\' a '+q[4]+' ('+rng+') na 2.ª metade '+(wk>=8?'da sessão':'do rolo')+', 5\' Z2 entre blocos; resto Z2'+(q[4]==='ritmo de prova'?' — é o ensaio do esforço de prova, sem acrescentar volume':'')]];
   }
-  // Onde: rolo até ao fim de janeiro (semana 17), para cumprir os watts com precisão; estrada a partir de fevereiro (semana 18).
+  // Onde: rolo até ao fim de janeiro (semana 16), para cumprir os watts com precisão; estrada a partir de fevereiro (semana 17).
   if(wk>=8) extra.unshift(['Onde', wk<=LONG_ROLO_ATE
     ? 'Rolo (MyWhoosh, ERG) — até ao fim de janeiro os longos são todos no rolo, para cumprir os watts com precisão'
     : 'Estrada — de preferência troços do percurso do Vilamoura. Os blocos fazem-se nas retas sem cruzamentos ou nas rampas; na rua os watts oscilam, por isso aceita ±10 W à volta do alvo e guia-te pela média de cada bloco e pela sensação (RPE). Se o trânsito ou o vento não deixarem fazer um bloco, segue em Z2 e não o compenses depois']);

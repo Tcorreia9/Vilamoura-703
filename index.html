@@ -462,7 +462,7 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
   <footer>Plano gerado com base em metodologias publicamente documentadas de Dan Lorang, Dan Plews, Lance Watson e Kristian Blummenfelt/Olav Bu — adaptado ao teu volume disponível. Ajusta sempre pela tua sensação, sono e histórico de lesões.<span class="fesync" style="display:block"></span></footer>
 </div>
 
-<script>window.__SNAP={"rec":{"data":"2026-12-24","idx":68,"hrv":53,"fcr":54},"sleep":{"data":"2026-12-24","sono":8.4,"score":90},"acts":[{"data":"2026-12-21","tipo":"lap_swimming","min":45.5},{"data":"2026-12-22","tipo":"strength_training","min":31.5},{"data":"2026-12-23","tipo":"lap_swimming","min":42.9},{"data":"2026-12-24","tipo":"virtual_ride","min":66.5}],"asof":"2026-12-24","garminAt":"2026-12-24T10:41:13Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
+<script>window.__SNAP={"rec":{"data":"2026-12-24","idx":68,"hrv":53,"fcr":54},"sleep":{"data":"2026-12-24","sono":8.4,"score":90},"acts":[],"asof":"2026-12-24","garminAt":"2026-12-24T10:41:13Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
 <script>
 (function(){
 /* ============ DATE / RACE CONSTANTS ============ */
@@ -516,7 +516,7 @@ const WEEKTABLE = [
  {n:9, swim:['mon','wed'], longRun:95, longBike:130, focus:'Progressão de intensidade controlada. Terça e quinta trocadas por causa da meia maratona de domingo 6 dez: segunda e terça só natação/descanso (pernas moídas), bike de limiar à quarta depois da aula, corrida fácil com strides + Força B à quinta — a primeira com o rack (sem 8x800 m: a meia foi a fundo, em 1:26:54).'},
  {n:10, swim:['mon','wed','fri'], longRun:85, longBike:145, focus:'Semana mais exigente do bloco antes do período natalício, mas a corrida volta por degraus: na semana 9 só se correram 31\' (recuperação da meia), por isso o limiar de terça fica em 2x15\' e o longo de sábado em 85\'. Bike sem cortes: VO2max 6x4\' à quinta e longo de domingo com 2x25\' de sweet spot. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
  {n:11, swim:['mon','wed'], longRun:65, longBike:90, deload:true, focus:'Semana de Natal — volume reduzido por opção de vida, não por plano.'},
- {n:12, swim:['mon','wed','fri'], longRun:100, longBike:150, focus:'Retoma de intensidade pós-festas. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
+ {n:12, swim:['mon','wed','fri'], longRun:85, longBike:150, focus:'Retoma de intensidade pós-festas. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
  {n:13, swim:['mon','wed'], longRun:105, longBike:155, focus:'Build 1 prolongado (decidido a 21/12): semana normal de qualidade em vez de descarga — limiar de bike 3x15\', VO2max de corrida (8x800 m) e longo de domingo com sweet spot. Força com rack, já sem fatores de recuperação.'},
  {n:14, swim:['mon','wed','fri'], longRun:110, longBike:160, focus:'Última semana dura do Build 1: VO2max de bike 4x6\', limiar de corrida 3x15\' e longo de bike com sweet spot. "Semana sim" — 3ª natação (sexta) ocupa o dia de descanso.'},
  {n:15, swim:['mon','wed','fri'], longRun:75, longBike:110, deload:true, swimFocus:true, focus:'Descarga e fecho do Build 1: terça reteste de FTP (corrida passa para quinta) e, se der para marcar nesta semana, o novo teste de VO2max em laboratório (fim de janeiro). Bike e corrida reduzidas, 3 natações (foco em natação).'},
@@ -924,6 +924,29 @@ function buildDayRaw(weekNum, dowKey){
     if(dowKey==='tue'){ const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; return combine([b], 'tue'); }
     if(dowKey==='thu'){ const r = runQualityWorkout(phase, weekNum); r.disc='run'; return combine([r], 'thu'); }
     if(dowKey==='sat'){ const rd = restDayObj(); rd.disc='rest'; return combine([rd], 'sat'); }
+  }
+  if(weekNum===12 && (dowKey==='mon' || dowKey==='tue' || dowKey==='thu')){
+    // Semana 12: S. Silvestre de Quarteira (10 km) na terça à noite; natação de segunda passa para terça de manhã; força dividida (tronco segunda, pernas quinta) — 28/12.
+    if(dowKey==='mon'){
+      const sp = spinWorkout(phase, weekNum); sp.disc='bike';
+      const st = strengthWorkout(phase, weekNum, 'B');
+      st.title = 'Força B — só tronco (véspera de prova)'; st.duration = 30;
+      st.note = 'Véspera da S. Silvestre: só a parte de tronco — press, supino e remo (com as cargas indicadas) e suitcase carry. Sem peso morto nem hip thrust: as pernas ficam para quinta. ' + st.note;
+      return combine([sp, st], 'mon');
+    }
+    if(dowKey==='tue'){
+      const s = telmaSwim(weekNum, 'mon');
+      s.note = 'Passada de segunda para hoje de manhã: tudo fácil, sem séries fortes — à noite há prova. ' + (s.note||'');
+      const r = {title:'🏁 S. Silvestre de Quarteira — 10 km', duration:60, intensity:'Prova · limiar a 10 km', disc:'run',
+        sets:[['Aquec.','15\' fácil + 4 acelerações de 20" antes da partida (20:30)'],['Km 1–5','4:00–4:05/km, FC até ~176 — controlado, sem sair com a multidão'],['Km 6–10','Se a FC estabilizar e as pernas estiverem boas, acelera para 3:50–3:55/km; último km a fundo'],['Retorno','10\' a trote']],
+        note:'Substitui o limiar de terça. Referência: meia de 1:26:54 (4:06/km) → 10 km em ~39–40\' se a forma estiver lá. A semana do Natal teve HRV baixo: se de manhã o HRV estiver abaixo de 54 ou a FC de repouso acima de 55, corre-a como treino a 4:20–4:30/km. Corrida noturna: frontal ou colete refletor para o aquecimento.', tag:'Prova'};
+      return combine([s, r], 'tue');
+    }
+    const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; addAero(b, weekNum, 'thu');
+    b.note = '36h depois da S. Silvestre: só com HRV 54+ e FC de repouso 55 ou menos e sem pernas doridas; se não, 60\' em Z2 e a VO2max sai desta semana. ' + (b.note||'');
+    const st = strengthWorkout(phase, weekNum, 'A');
+    st.note += ' Esta semana a Força A (pernas) é à quinta, depois da bike: a parte de tronco foi feita na segunda. Se a prova de terça deixou as pernas pesadas, agachamento a 70 kg em vez de 80.';
+    return combine([b, st], 'thu');
   }
   if(weekNum===10 && (dowKey==='thu' || dowKey==='fri')){
     // Semana 10: quinta só força; a VO2max de bike passa para sexta, com a natação (pedido do Tiago a 17/12).

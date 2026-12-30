@@ -378,7 +378,7 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
   </div>
 
   <div class="stravabox">
-    <div class="txt"><b>Consulta</b>Última recolha automática do Garmin: 28/12 às 19:30. Dados Garmin até 28/12. 🔒 Tendências e as restantes abas desbloqueiam com palavra-passe.</div>
+    <div class="txt"><b>Consulta</b>Última recolha automática do Garmin: 30/12 às 10:37. Dados Garmin até 30/12. 🔒 Tendências e as restantes abas desbloqueiam com palavra-passe.</div>
   </div>
 
   <div class="tabs">
@@ -462,7 +462,7 @@ details.tv summary{cursor:pointer; color:var(--text-dim); font-weight:600;}
   <footer>Plano gerado com base em metodologias publicamente documentadas de Dan Lorang, Dan Plews, Lance Watson e Kristian Blummenfelt/Olav Bu — adaptado ao teu volume disponível. Ajusta sempre pela tua sensação, sono e histórico de lesões.<span class="fesync" style="display:block"></span></footer>
 </div>
 
-<script>window.__SNAP={"rec":{"data":"2026-12-28","idx":79,"hrv":59,"fcr":53},"sleep":{"data":"2026-12-28","sono":8.03,"score":74},"acts":[{"data":"2026-12-28","tipo":"virtual_ride","min":52}],"asof":"2026-12-28","garminAt":"2026-12-28T19:30:37Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
+<script>window.__SNAP={"rec":{"data":"2026-12-30","idx":41,"hrv":38,"fcr":57},"sleep":{"data":"2026-12-30","sono":6.37,"score":71},"acts":[{"data":"2026-12-28","tipo":"virtual_ride","min":52},{"data":"2026-12-29","tipo":"lap_swimming","min":24.6},{"data":"2026-12-29","tipo":"running","min":39.8},{"data":"2026-12-30","tipo":"lap_swimming","min":40.4}],"asof":"2026-12-30","garminAt":"2026-12-30T10:37:05Z"};window.__FE_BASE={"2026-10-12":[true],"2026-10-13":[true],"2026-10-14":[true],"2026-10-15":[true],"2026-10-16":[true],"2026-10-17":[true],"2026-10-18":[true],"2026-10-19":[true],"2026-10-20":[true],"2026-10-21":[true],"2026-10-22":[true,true],"2026-10-23":[true],"2026-10-26":[true,true],"2026-10-27":[false,true],"2026-10-28":[true],"2026-10-29":[true,false],"2026-10-30":[true],"2026-10-31":[true],"2026-11-01":[true],"2026-11-02":[true,false],"2026-11-03":[true,true],"2026-11-04":[true],"2026-11-05":[true,true],"2026-11-06":[true],"2026-11-08":[true]};</script>
 <script>
 (function(){
 /* ============ DATE / RACE CONSTANTS ============ */
@@ -926,15 +926,9 @@ function buildDayRaw(weekNum, dowKey){
     if(dowKey==='sat'){ const rd = restDayObj(); rd.disc='rest'; return combine([rd], 'sat'); }
   }
   if(weekNum===12 && (dowKey==='mon' || dowKey==='tue' || dowKey==='thu' || dowKey==='fri')){
-    // Semana 12: S. Silvestre de Quarteira (10 km) na terça à noite; natação de segunda passa para terça de manhã; força dividida (tronco segunda, pernas quinta) — 28/12.
+    // Semana 12: S. Silvestre de Quarteira (10 km) na terça à noite; natação de segunda passa para terça de manhã; força toda na quinta (30/12).
     if(dowKey==='mon'){ const sp = spinWorkout(phase, weekNum); sp.disc='bike'; return combine([sp], 'mon'); }
-    if(dowKey==='fri'){
-      const s = telmaSwim(weekNum, 'fri');
-      const st = strengthWorkout(phase, weekNum, 'B');
-      st.title = 'Força B — só tronco'; st.duration = 30;
-      st.note = 'Não deu na segunda: passa para hoje, só a parte de tronco — press, supino e remo (com as cargas indicadas) e suitcase carry. Sem peso morto nem hip thrust: amanhã há longo de corrida e as pernas já trabalharam na quinta. ' + st.note;
-      return combine([s, st], 'fri');
-    }
+    if(dowKey==='fri'){ const s = telmaSwim(weekNum, 'fri'); return combine([s], 'fri'); }
     if(dowKey==='tue'){
       const s = telmaSwim(weekNum, 'mon');
       s.note = 'Passada de segunda para hoje de manhã: tudo fácil, sem séries fortes — à noite há prova. ' + (s.note||'');
@@ -946,7 +940,11 @@ function buildDayRaw(weekNum, dowKey){
     const b = bikeQualityWorkout(phase, weekNum); b.disc='bike'; addAero(b, weekNum, 'thu');
     b.note = '36h depois da S. Silvestre: só com HRV 54+ e FC de repouso 55 ou menos e sem pernas doridas; se não, 60\' em Z2 e a VO2max sai desta semana. ' + (b.note||'');
     const st = strengthWorkout(phase, weekNum, 'A');
-    st.note += ' Esta semana a Força A (pernas) é à quinta, depois da bike: a parte de tronco foi feita na segunda. Se a prova de terça deixou as pernas pesadas, agachamento a 70 kg em vez de 80.';
+    // 30/12: a força de tronco de segunda não se fez — quinta passa a ser a única força da semana, completa (pernas + tronco).
+    st.title = 'Força completa — pernas + tronco'; st.duration = 60;
+    st.sets = [['Agachamento com barra (no rack)','4x5'],['Peso morto romeno com barra','3x6'],['Press militar com barra, de pé ⇄ Remo curvado com barra','3x6 ⇄ 3x8'],['Supino com barra (no banco, dentro do rack, spotter arms à altura do peito) ⇄ Afundo búlgaro (pé de trás no banco, DB15 x2)','3x8 ⇄ 2x8/perna'],['Suitcase carry (KB24) ⇄ Prancha lateral','3x30 m/lado ⇄ 2x30"/lado']]
+      .map(r=>[r[0], r[1]+loadFor(r[0], weekNum, 'força')]);
+    st.note = 'Única força da semana (a de tronco de segunda não se fez), por isso junta pernas e tronco numa só sessão. Sem peso morto convencional nem hip thrust: o romeno chega para a cadeia posterior e sábado há longo de corrida. Se fizeres a VO2max, faz a força pelo menos 3–4 h depois; se a bike passar a Z2, podes fazer a seguir. Se a prova de terça ainda pesar nas pernas, agachamento a 70 kg e romeno a 60 kg, com 3 de reserva. ' + RACK_NOTE + BENCH_NOTE + LOAD_NOTE;
     return combine([b, st], 'thu');
   }
   if(weekNum===10 && (dowKey==='thu' || dowKey==='fri')){
